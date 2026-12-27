@@ -2,6 +2,12 @@
 
 Two projects demonstrate full stack development and automated quality checks.
 
+## Meterline showcase
+
+[Development project](meterline-dev/) — React, TypeScript, Node and SQLite usage billing console. [Development case study](meterline-dev/docs/case-study.md).
+
+[QA project](meterline-qa/) — Playwright API and browser coverage for billing and usage. [Quality strategy](meterline-qa/docs/quality-strategy.md).
+
 ## Development
 
 [Release Workbench](dev-portfolio-projects/) is a responsive release dashboard and webhook simulation API built with JavaScript and Node.js. It includes input validation, release updates, retry timelines and automated checks.
