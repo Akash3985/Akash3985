@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Meterline: Install development dependencies",
+      "type": "shell",
+      "command": "pnpm --dir meterline-dev install --frozen-lockfile",
+      "problemMatcher": []
+    },
+    {
+      "label": "Meterline: Build application",
+      "type": "shell",
+      "command": "pnpm --dir meterline-dev build",
+      "dependsOn": "Meterline: Install development dependencies",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Meterline: Install QA dependencies",
+      "type": "shell",
+      "command": "pnpm --dir meterline-qa install --frozen-lockfile",
+      "problemMatcher": []
+    },
+    {
+      "label": "Meterline: Install Chromium",
+      "type": "shell",
+      "command": "pnpm --dir meterline-qa exec playwright install chromium",
+      "dependsOn": "Meterline: Install QA dependencies",
+      "problemMatcher": []
+    },
+    {
+      "label": "Meterline: Run QA suite",
+      "type": "shell",
+      "command": "pnpm --dir meterline-qa test",
+      "dependsOrder": "sequence",
+      "dependsOn": ["Meterline: Install development dependencies", "Meterline: Install Chromium"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Meterline: Rebuild standalone preview",
+      "type": "shell",
+      "command": "pnpm --dir meterline-dev preview:static",
+      "dependsOn": "Meterline: Install development dependencies",
+      "problemMatcher": []
+    }
+  ]
+}

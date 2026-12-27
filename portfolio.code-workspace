@@ -1,0 +1,13 @@
+{
+  "folders": [
+    { "name": "Engineering Portfolio", "path": "." }
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/dist": true,
+      "**/.preview-build": true
+    }
+  }
+}

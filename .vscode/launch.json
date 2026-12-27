@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Meterline: Debug full application",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/meterline-dev/server/index.mjs",
+      "cwd": "${workspaceFolder}/meterline-dev",
+      "env": { "NODE_ENV": "production", "PORT": "4100", "HOST": "127.0.0.1" },
+      "preLaunchTask": "Meterline: Build application",
+      "console": "integratedTerminal"
+    }
+  ]
+}
