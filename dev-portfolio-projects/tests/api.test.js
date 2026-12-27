@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { makeServer } from '../src/server.js';
+test('API supports release and delivery workflows', async t => {
+  const server = makeServer();
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const base = 'http://127.0.0.1:' + server.address().port;
+  const request = (path, method, data) => fetch(base + path, { method, headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+  assert.equal((await fetch(base + '/api/health')).status, 200);
+  const created = await request('/api/releases', 'POST', { title: 'New feature', stage: 'Backlog', priority: 'High' });
+  assert.equal(created.status, 201);
+  const item = await created.json();
+  const updated = await request('/api/releases/' + item.id, 'PATCH', { stage: 'Ready' });
+  assert.equal((await updated.json()).stage, 'Ready');
+  assert.equal((await request('/api/releases', 'POST', { title: '' })).status, 400);
+  assert.equal((await request('/api/releases/missing', 'PATCH', { stage: 'Ready' })).status, 404);
+  const delivery = await request('/api/deliveries', 'POST', { event: 'invoice.paid', failures: 1 });
+  assert.equal(delivery.status, 201);
+  assert.equal((await delivery.json()).attempts.length, 2);
+});
