@@ -33,3 +33,7 @@ The console uses synthetic accounts. Authentication, production billing integrat
 ## Case study
 
 See [architecture and decisions](docs/case-study.md) and the separate [QA suite](../meterline-qa/README.md).
+
+## Interactive preview
+
+[Open the standalone demo](https://raw.githack.com/Akash3985/Akash3985/main/meterline-dev/demo/index.html). The preview uses synthetic data stored in the browser. The local Node application provides the SQLite API. Rebuild the preview with `pnpm preview:static`.

@@ -10,7 +10,8 @@
     "dev": "vite --host 127.0.0.1",
     "api": "node server/index.mjs",
     "build": "vite build",
-    "start": "NODE_ENV=production node server/index.mjs"
+    "start": "NODE_ENV=production node server/index.mjs",
+    "preview:static": "VITE_DEMO=1 vite build --outDir .preview-build && node scripts/build-preview.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",

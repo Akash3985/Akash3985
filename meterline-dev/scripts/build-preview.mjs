@@ -1,0 +1,14 @@
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
+const root=resolve('.preview-build');
+let html=await readFile(resolve(root,'index.html'),'utf8');
+const script=html.match(/<script[^>]*src="([^"]+)"[^>]*><\/script>/);
+const style=html.match(/<link[^>]*href="([^"]+\.css)"[^>]*>/);
+if(!script||!style)throw Error('Expected one bundled script and stylesheet');
+const js=await readFile(resolve(root,'.'+script[1]),'utf8');
+const css=await readFile(resolve(root,'.'+style[1]),'utf8');
+html=html.replace(script[0],()=>'<script type="module">'+js.replace(/<\/script/gi,'<\\/script')+'</script>');
+html=html.replace(style[0],()=>'<style>'+css+'</style>');
+await mkdir('demo',{recursive:true});
+await writeFile('demo/index.html',html);
+console.log('Standalone demo written to demo/index.html');

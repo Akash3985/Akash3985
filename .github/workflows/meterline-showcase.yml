@@ -9,10 +9,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
-  group: meterline-pages
+  group: meterline-checks
   cancel-in-progress: true
 jobs:
   verify-and-build:
@@ -33,19 +31,3 @@ jobs:
         run: pnpm --dir meterline-dev build
         env:
           VITE_DEMO: '1'
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: meterline-dev/dist
-  deploy:
-    needs: verify-and-build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
