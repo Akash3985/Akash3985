@@ -1,0 +1,9 @@
+{
+  "name": "release-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Two dependency-free developer portfolio demos",
+  "scripts": {"start":"node src/server.js","test":"node --test tests/*.test.js"},
+  "engines": {"node": ">=20"}
+}
