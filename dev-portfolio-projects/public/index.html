@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Release Workbench</title><link rel="stylesheet" href="/style.css"></head>
+<body><div class="shell">
+<aside><div class="brand"><span class="mark">R</span><div>Release<br>Workbench</div></div><div class="label">WORKSPACE</div>
+<nav aria-label="Workspace"><button id="boardTab" class="nav active">◫ &nbsp; Release board</button><button id="labTab" class="nav">⌁ &nbsp; Webhook lab</button></nav>
+<div class="asideFoot">PORTFOLIO DEMO<br><span>Local sandbox</span></div></aside>
+<main><header><div><div class="eyebrow">ENGINEERING WORKSPACE</div><h1 id="heading">Release board</h1><p id="subtitle">Track release work from backlog to launch.</p></div><span class="badge">● Demo environment</span></header>
+<section id="board"><div id="stats" class="stats"></div><div class="sectionHead"><div><h2>Release items</h2><p>Filter, review and update your release pipeline.</p></div><button id="add" class="primary">+ New item</button></div>
+<div id="formWrap" hidden><form id="releaseForm"><label>Item title<input name="title" required minlength="3" maxlength="90" placeholder="e.g. Invoice export"></label><label>Stage<select name="stage"><option>Backlog</option><option>In progress</option><option>Ready</option><option>Released</option></select></label><label>Priority<select name="priority"><option>Low</option><option>Medium</option><option>High</option></select></label><button class="primary">Save item</button><button type="button" id="cancel">Cancel</button></form></div>
+<div class="toolbar"><label for="filter">Stage</label><select id="filter"><option value="">All stages</option><option>Backlog</option><option>In progress</option><option>Ready</option><option>Released</option></select></div>
+<div class="tableWrap"><table><thead><tr><th>ITEM</th><th>STAGE</th><th>PRIORITY</th><th>ACTION</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section id="lab" hidden><div class="panel"><div class="eyebrow">API SANDBOX</div><h2>Simulate a webhook delivery</h2><p>Inspect retry attempts without sending data to an external endpoint.</p>
+<form id="deliveryForm"><label>Event name<input name="event" value="order.created" required pattern="[a-z][a-z0-9_.-]{2,59}"></label><label>Initial failures<select name="failures"><option>0</option><option selected>2</option><option>1</option><option>3</option><option>4</option></select></label><button class="primary">Run simulation</button></form></div>
+<h2>Delivery history</h2><div id="history"></div></section>
+<p id="notice" role="status" aria-live="polite"></p><footer>Release Workbench · Development portfolio demo · Data resets on server restart</footer></main></div><script type="module" src="/app.js"></script></body></html>
